@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1877f2;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+            display: block;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            background-color: #1877f2;
+            color: #fff;
+        }
+
+            .login-btn:hover {
+                background-color: #145db2;
+            }
+
+        .signup-btn {
+            background-color: #42b72a;
+            color: #fff;
+            margin-top: 10px;
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            color: #1877f2;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .error-message {
+            margin-top: 15px;
+            color: red;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Khung đăng nhập -->
+    <div class="box" id="loginBox">
+        <h1>Facebook</h1>
+        <form id="loginForm">
+            <input type="text" placeholder="Email hoặc số điện thoại" required>
+            <input type="password" placeholder="Mật khẩu" required>
+            <button type="submit" class="login-btn">Đăng nhập</button>
+        </form>
+        <a id="forgotLink">Quên mật khẩu?</a>
+        <hr>
+        <button id="signupBtn" class="signup-btn">Tạo tài khoản mới</button>
+        <div class="error-message" id="errorMsg">
+            Trang đang bị lỗi, thử lại sau.
+        </div>
+    </div>
+
+    <!-- Khung tạo tài khoản -->
+    <div class="box" id="signupBox" style="display:none;">
+        <h1>Tạo tài khoản mới</h1>
+        <form>
+            <input type="text" placeholder="Họ và tên" required>
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Mật khẩu mới" required>
+            <button type="submit" class="signup-btn">Đăng ký</button>
+        </form>
+        <hr>
+        <button id="backBtn1" class="login-btn">Quay lại đăng nhập</button>
+    </div>
+
+    <!-- Khung quên mật khẩu -->
+    <div class="box" id="forgotBox" style="display:none;">
+        <h1>Quên mật khẩu</h1>
+        <form>
+            <input type="email" placeholder="Nhập email để khôi phục" required>
+            <button type="submit" class="login-btn">Gửi liên kết khôi phục</button>
+        </form>
+        <hr>
+        <button id="backBtn2" class="login-btn">Quay lại đăng nhập</button>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const errorMsg = document.getElementById('errorMsg');
+        const signupBtn = document.getElementById('signupBtn');
+        const forgotLink = document.getElementById('forgotLink');
+        const loginBox = document.getElementById('loginBox');
+        const signupBox = document.getElementById('signupBox');
+        const forgotBox = document.getElementById('forgotBox');
+        const backBtn1 = document.getElementById('backBtn1');
+        const backBtn2 = document.getElementById('backBtn2');
+
+        // Khi bấm đăng nhập thì hiện lỗi
+        loginForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            errorMsg.style.display = 'block';
+        });
+
+        // Khi bấm "Tạo tài khoản mới"
+        signupBtn.addEventListener('click', function () {
+            loginBox.style.display = 'none';
+            signupBox.style.display = 'block';
+        });
+
+        // Khi bấm "Quên mật khẩu"
+        forgotLink.addEventListener('click', function () {
+            loginBox.style.display = 'none';
+            forgotBox.style.display = 'block';
+        });
+
+        // Quay lại từ tạo tài khoản
+        backBtn1.addEventListener('click', function () {
+            signupBox.style.display = 'none';
+            loginBox.style.display = 'block';
+        });
+
+        // Quay lại từ quên mật khẩu
+        backBtn2.addEventListener('click', function () {
+            forgotBox.style.display = 'none';
+            loginBox.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
